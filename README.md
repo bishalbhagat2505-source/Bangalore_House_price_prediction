@@ -2,9 +2,29 @@
 
 An end-to-end learning project for estimating Bengaluru home prices from built-up area, BHK, bathrooms, and locality. It includes the original Jupyter notebook, source dataset, trained estimator, and a Streamlit interface.
 
-## Preview
+## Results
 
-Run the Streamlit app locally and enter property details to see an estimated price in lakh rupees and crore rupees.
+The saved linear regression model was evaluated on a held-out test set after the notebook's cleaning and feature preparation:
+
+| Metric | Result | Meaning |
+| --- | ---: | --- |
+| R² | 0.8588 | The model explains about 85.9% of the variation in this test set. |
+| MAE | ₹18.49 lakh | Average absolute prediction error on the test set. |
+| RMSE | ₹31.19 lakh | Error measure that penalizes larger misses more strongly. |
+
+Five ShuffleSplit validation scores averaged **0.8232 R²** (range **0.7538–0.8737**). These are results for this dataset and split; they do not guarantee accuracy for current market prices.
+
+## Project figures
+
+![Model results summary](Images/results_summary.svg)
+
+| Figure | What it shows |
+| --- | --- |
+| ![Price distribution](Images/01_price_distribution.png) | Distribution of cleaned house prices. |
+| ![Median price by BHK](Images/02_median_price_by_bhk.png) | Median price across bedroom counts. |
+| ![Area versus price](Images/03_area_vs_price.png) | Relationship between area and price. |
+| ![Test predictions](Images/04_test_predictions.png) | Predicted prices compared with observed test prices. |
+| ![Validation scores](Images/05_validation_scores.png) | R² scores from the five validation splits. |
 
 ## Project structure
 
@@ -15,10 +35,12 @@ Bangalore_House_price_prediction/
 ├── columns.json
 ├── Bangalore_house_price_model.pkl
 ├── Project 1 (House Price prediction).ipynb
+├── Images/
+│   ├── results_summary.svg
+│   └── five analysis and evaluation charts
 ├── datasets/
 │   └── Bengaluru_House_Data.csv.gz
-└── Images/
-    └── project figures are added with the notebook cleanup
+└── README.md
 ```
 
 ## Run the app on Windows
